@@ -1,0 +1,27 @@
+0 verbose cli /opt/homebrew/Cellar/node/24.4.0/bin/node /opt/homebrew/lib/node_modules/npm/bin/npm-cli.js
+1 info using npm@11.4.2
+2 info using node@v24.4.0
+3 silly config load:file:/opt/homebrew/lib/node_modules/npm/npmrc
+4 silly config load:file:/Users/wyatani/Documents/Projects/Cursor/Search/web/.npmrc
+5 silly config load:file:/Users/wyatani/.npmrc
+6 silly config load:file:/opt/homebrew/etc/npmrc
+7 verbose title npm exec tailwindcss init -p
+8 verbose argv "exec" "--" "tailwindcss" "init" "-p"
+9 verbose logfile logs-max:10 dir:/Users/wyatani/Documents/Projects/Cursor/Search/.npm-logs/2026-01-21T14_52_38_212Z-
+10 verbose logfile /Users/wyatani/Documents/Projects/Cursor/Search/.npm-logs/2026-01-21T14_52_38_212Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 verbose stack Error: could not determine executable to run
+13 verbose stack     at getBinFromManifest (/opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/get-bin-from-manifest.js:17:23)
+13 verbose stack     at exec (/opt/homebrew/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:205:15)
+13 verbose stack     at async Npm.exec (/opt/homebrew/lib/node_modules/npm/lib/npm.js:208:9)
+13 verbose stack     at async module.exports (/opt/homebrew/lib/node_modules/npm/lib/cli/entry.js:67:5)
+14 verbose pkgid tailwindcss@4.1.18
+15 error could not determine executable to run
+16 verbose cwd /Users/wyatani/Documents/Projects/Cursor/Search/web
+17 verbose os Darwin 25.2.0
+18 verbose node v24.4.0
+19 verbose npm  v11.4.2
+20 verbose exit 1
+21 verbose code 1
+22 error A complete log of this run can be found in: /Users/wyatani/Documents/Projects/Cursor/Search/.npm-logs/2026-01-21T14_52_38_212Z-debug-0.log

@@ -1,0 +1,18 @@
+0 verbose cli /opt/homebrew/Cellar/node/24.4.0/bin/node /opt/homebrew/lib/node_modules/npm/bin/npm-cli.js
+1 info using npm@11.4.2
+2 info using node@v24.4.0
+3 silly config load:file:/opt/homebrew/lib/node_modules/npm/npmrc
+4 silly config load:file:/Users/wyatani/Documents/Projects/Cursor/Search/web/.npmrc
+5 silly config load:file:/Users/wyatani/.npmrc
+6 silly config load:file:/opt/homebrew/etc/npmrc
+7 verbose title npm exec tailwindcss init -p
+8 verbose argv "exec" "--" "tailwindcss" "init" "-p"
+9 verbose logfile logs-max:10 dir:/Users/wyatani/Documents/Projects/Cursor/Search/.npm-logs/2026-01-21T14_53_14_271Z-
+10 verbose logfile /Users/wyatani/Documents/Projects/Cursor/Search/.npm-logs/2026-01-21T14_53_14_271Z-debug-0.log
+11 silly logfile done cleaning log files
+12 verbose cwd /Users/wyatani/Documents/Projects/Cursor/Search/web
+13 verbose os Darwin 25.2.0
+14 verbose node v24.4.0
+15 verbose npm  v11.4.2
+16 verbose exit 0
+17 info ok
