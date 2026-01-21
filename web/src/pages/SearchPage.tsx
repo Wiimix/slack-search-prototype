@@ -32,21 +32,55 @@ export function SearchPage() {
     expanded: false,
   })
   const [results, setResults] = React.useState<MessageResult[]>([])
-  const [isLoading, setIsLoading] = React.useState(true)
+  const [isAiLoading, setIsAiLoading] = React.useState(true)
+  const [isResultsLoading, setIsResultsLoading] = React.useState(true)
 
-  const requestIdRef = React.useRef(0)
+  const aiRequestIdRef = React.useRef(0)
+  const resultsRequestIdRef = React.useRef(0)
 
   React.useEffect(() => {
     document.title = `Search: ${committedQuery}`
   }, [committedQuery])
 
   React.useEffect(() => {
-    const requestId = ++requestIdRef.current
-    setIsLoading(true)
+    // AI answer should ONLY refresh when the committed query changes (not on tab/category changes).
+    const aiRequestId = ++aiRequestIdRef.current
+    const resultsRequestId = ++resultsRequestIdRef.current
+    setIsAiLoading(true)
+    setIsResultsLoading(true)
 
     const delayMs = 600 + Math.round(Math.random() * 300)
     const t = window.setTimeout(() => {
-      if (requestId !== requestIdRef.current) return
+      const response = performSearch({
+        query: committedQuery,
+        filters,
+        category: selectedCategory,
+        sort,
+      })
+
+      if (aiRequestId === aiRequestIdRef.current) {
+        setAiAnswer(response.aiAnswer)
+        setIsAiLoading(false)
+      }
+
+      // Avoid stale results if the user changed category/filters/sort mid-flight.
+      if (resultsRequestId === resultsRequestIdRef.current) {
+        setResults(response.results)
+        setIsResultsLoading(false)
+      }
+    }, delayMs)
+
+    return () => window.clearTimeout(t)
+  }, [committedQuery])
+
+  React.useEffect(() => {
+    // Results should refresh as category/filters/sort changes.
+    const resultsRequestId = ++resultsRequestIdRef.current
+    setIsResultsLoading(true)
+
+    const delayMs = 600 + Math.round(Math.random() * 300)
+    const t = window.setTimeout(() => {
+      if (resultsRequestId !== resultsRequestIdRef.current) return
 
       const response = performSearch({
         query: committedQuery,
@@ -55,9 +89,8 @@ export function SearchPage() {
         sort,
       })
 
-      setAiAnswer(response.aiAnswer)
       setResults(response.results)
-      setIsLoading(false)
+      setIsResultsLoading(false)
     }, delayMs)
 
     return () => window.clearTimeout(t)
@@ -94,7 +127,7 @@ export function SearchPage() {
             answer={aiAnswer}
             expanded={aiExpanded}
             onToggleExpanded={() => setAiExpanded((v) => !v)}
-            isLoading={isLoading}
+            isLoading={isAiLoading}
           />
 
           <ResultsLayout
@@ -102,7 +135,7 @@ export function SearchPage() {
             selectedCategory={selectedCategory}
             onSelectCategory={setSelectedCategory}
             results={results}
-            isLoading={isLoading}
+            isLoading={isResultsLoading}
             filters={filters}
             onChangeFilters={setFilters}
             sort={sort}
